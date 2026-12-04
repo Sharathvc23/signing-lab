@@ -6,4 +6,4 @@ cp index.html style.css dist/
 for package in curves hashes post-quantum; do
   cat "node_modules/@noble/$package/LICENSE"
 done > dist/THIRD-PARTY-LICENSES.txt
-zip -q -FS dist/source.zip README.md LICENSE package.json package-lock.json index.html style.css app.js core.js verify.js test.js build.sh .gitignore
+zip -q -FS dist/source.zip README.md CONTRIBUTING.md LICENSE package.json package-lock.json index.html style.css app.js core.js verify.js test.js build.sh .gitignore

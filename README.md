@@ -1,5 +1,11 @@
 # Signing Lab
 
+Real, browser-based ML-DSA-65 and Ed25519 signing, tamper detection, and independent file verification.
+
+[Live demo](https://signing.stellarminds.ai) · [Source](https://github.com/Sharathvc23/signing-lab) · [Contributing](CONTRIBUTING.md) · [MIT license](LICENSE)
+
+Created and maintained by **Sharath Chandra · [StellarMinds.ai](https://stellarminds.ai)**.
+
 An interactive, local-first signing workbench with three scenarios. Fubar Supply issues a quote, Mallow sets a travel limit, and Kestrel Foundry checks a release artifact. Each Sign action creates a fresh key pair. The receiver compares the signature with the received bytes and independently compares the supplied public key with the expected key. For a release the receiver also hashes a build and checks the approved digest.
 
 ## Run
