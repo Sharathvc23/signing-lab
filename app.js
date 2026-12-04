@@ -87,11 +87,23 @@ function download(name,content){
 action('exportRecord',()=>download('record.json',JSON.stringify(received(),null,2)));
 action('exportKey',()=>download('expected-key.json',JSON.stringify(expected,null,2)));
 action('exportBuild',()=>download('build.txt',buildBytes(Number(el('build').value))));
-for(const id of ['fileRecord','fileKey','fileBuild']) el(id).onchange=()=>setText('fileResult','Files changed. Verify again.');
+for (const id of ['fileRecord','fileKey','fileBuild']) {
+  el(id).onchange = () => {
+    setText('fileResult','Files changed. Verify again.');
+  };
+}
 el('importVerify').onclick=async()=>{
   try{
-    const file=id=>{const f=el(id).files[0];if(!f || f.size>1048576)throw Error('Choose the required files, each under 1 MiB.');return f;};
+    const labels = {fileRecord:'signed record (record.json)', fileKey:'expected public key (expected-key.json)', fileBuild:'build file for this release approval'};
+    const file = id => {
+      const selected = el(id).files[0];
+      if (!selected) throw Error('Select the ' + labels[id] + '.');
+      if (selected.size > 1048576) throw Error(selected.name + ' exceeds the 1 MiB limit.');
+      return selected;
+    };
     const [record,key]=await Promise.all(['fileRecord','fileKey'].map(async id=>JSON.parse(await file(id).text())));
+    if (record.format === 'signing-lab-key/1') throw Error('The signed-record field contains a public key. Choose record.json there.');
+    if (typeof key.message === 'string') throw Error('The public-key field contains a signed record. Choose expected-key.json there.');
     const r=check(record,key);
     const matches=r.record.type==='release'?await digest(await file('fileBuild').arrayBuffer())===r.record.sha256:null;
     setText('fileResult',report(r,matches));
