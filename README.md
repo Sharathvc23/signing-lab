@@ -1,7 +1,5 @@
 # Signing Lab
 
-[Open the live demo](https://stellarminds-signing-lab.noblehouse1.chatgpt.site/)
-
 An interactive, local-first signing workbench with three scenarios. Fubar Supply issues a quote, Mallow sets a travel limit, and Kestrel Foundry checks a release artifact. Each Sign action creates a fresh key pair. The receiver compares the signature with the received bytes and independently compares the supplied public key with the expected key. For a release the receiver also hashes a build and checks the approved digest.
 
 ## Run
