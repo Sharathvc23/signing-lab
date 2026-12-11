@@ -1,6 +1,6 @@
 # Signing Lab
 
-Real, browser-based ML-DSA-65 and Ed25519 signing, tamper detection, and independent file verification.
+browser-based ML-DSA-65 and Ed25519 signing, tamper detection, and independent file verification.
 
 [Live demo](https://signing.stellarminds.ai) · [Source](https://github.com/Sharathvc23/signing-lab) · [Contributing](CONTRIBUTING.md) · [MIT license](LICENSE)
 
